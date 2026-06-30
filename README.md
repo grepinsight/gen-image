@@ -146,6 +146,10 @@ Built-in templates include `educational-metaphor`, `mnemonic-vocab`,
 - `metaphor-mapping` — render an abstract concept as its central metaphor, with annotated metaphor→meaning callouts.
 - `thought-experiment` — two diverging outcomes under a shared setup banner (e.g. ensemble vs time average).
 
+Plus one for explaining code:
+
+- `code-execution-map` — turn a source snippet into a labeled diagram of where each value lives (host/device, stack/heap, the grid→block→thread fabric) and what each line does, via numbered data-flow steps. Tuned for systems and GPU code (e.g. CUDA `vecAdd`).
+
 Run `gen-image --show-template <name>` to see each one's required `--var` slots.
 
 ### Options

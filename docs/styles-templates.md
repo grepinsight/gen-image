@@ -43,7 +43,9 @@ gen-image --template mnemonic-vocab \
   --output vocab.png
 ```
 
-Built-in templates: `educational-metaphor`, `mnemonic-vocab`, `visual-comparison`.
+Built-in templates: `educational-metaphor`, `mnemonic-vocab`, `visual-comparison`,
+`spectrum-triad`, `metaphor-mapping`, `thought-experiment`, and `code-execution-map`
+(maps a code snippet to where its data lives and what each line does, e.g. CUDA host/device).
 
 Create or edit your own (stored under your config directory) in `$EDITOR`:
 

@@ -1,0 +1,25 @@
+# Visualize how a code snippet executes: where each value lives (memory/hardware) and what each line does
+
+[Style: Technical infographic - clean isometric architecture diagram, labeled]
+
+A technical "code execution map" titled '{{title}}' for this {{language}} program.
+Compose it as two large bordered domains side by side.
+
+LEFT domain, header '{{left_domain}}': draw {{left_contents}}.
+RIGHT domain, header '{{right_domain}}': draw {{right_contents}}.
+
+Across both domains, overlay numbered, arrowed steps showing what each key line does, in order:
+1) {{step_1}}
+2) {{step_2}}
+3) {{step_3}}
+4) {{step_4}}
+5) {{step_5}}
+Each step is a small numbered circular badge sitting on an arrow that points from its source to its destination.
+
+Label every memory region and data object with a thin leader line and a short tag.
+
+Technical requirements:
+- Flat isometric technical infographic; memory shown as labeled blocks/cells, hardware as labeled units
+- Cool blue palette for the left domain, warm orange for the right domain
+- Numbered badges (1-5) clearly legible on each data-flow arrow
+- Clean sans-serif labels, minimal prose, no photorealism

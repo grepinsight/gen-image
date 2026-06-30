@@ -3,6 +3,16 @@
 All notable changes to gen-image are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com); this project uses semantic versioning.
 
+## [0.7.0]: 2026-06-30
+
+### Added
+- Built-in `code-execution-map` template: turn a source snippet into a labeled
+  diagram of where each value lives (host/device, stack/heap, the
+  grid->block->thread fabric) and what each line does, via numbered data-flow
+  steps between two memory/hardware domains. Tuned for explaining systems and
+  GPU code (e.g. CUDA `vecAdd`). Use via
+  `gen-image --template code-execution-map --var key=value ...`.
+
 ## [0.6.0]: 2026-06-29
 
 ### Added

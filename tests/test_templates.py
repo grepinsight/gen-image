@@ -40,6 +40,19 @@ BUILTIN_TEMPLATE_VARIABLES = {
         "right_scene",
         "right_outcome",
     },
+    "code-execution-map": {
+        "title",
+        "language",
+        "left_domain",
+        "left_contents",
+        "right_domain",
+        "right_contents",
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5",
+    },
 }
 
 
