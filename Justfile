@@ -29,3 +29,12 @@ clean:
 # Show available commands
 help:
     @just --list
+
+# Annotated tag for the manifest version (run after the release commit)
+tag:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    v="v$(grep -m1 -E '^version *=' pyproject.toml | cut -d'"' -f2)"
+    git rev-parse -q --verify "refs/tags/$v" >/dev/null && { echo "$v already tagged"; exit 0; }
+    git tag -a "$v" -m "$v"
+    echo "tagged $v"
