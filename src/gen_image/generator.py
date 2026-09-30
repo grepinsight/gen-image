@@ -9,6 +9,7 @@ from openai import OpenAI
 from rich.console import Console
 from rich.progress import Progress, SpinnerColumn, TextColumn
 
+from .image_io import save_image
 from .styles import StylePreset, get_style_prompt_prefix
 
 console = Console()
@@ -110,8 +111,7 @@ class ImageGenerator:
                 if image_data.b64_json:
                     import base64
 
-                    output_path.parent.mkdir(parents=True, exist_ok=True)
-                    output_path.write_bytes(base64.b64decode(image_data.b64_json))
+                    save_image(base64.b64decode(image_data.b64_json), output_path)
                 elif image_data.url:
                     self._download_image(image_data.url, output_path)
                 else:
@@ -173,8 +173,7 @@ class ImageGenerator:
             response = client.get(url)
             response.raise_for_status()
 
-            output_path.parent.mkdir(parents=True, exist_ok=True)
-            output_path.write_bytes(response.content)
+            save_image(response.content, output_path)
 
     def _handle_error(self, error: Exception) -> RuntimeError:
         """Map an OpenAI error to a helpful, user-facing RuntimeError.

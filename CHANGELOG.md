@@ -3,6 +3,11 @@
 All notable changes to gen-image are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com); this project uses semantic versioning.
 
+## [0.8.0]: 2026-10-01
+
+### Added
+- `--output` ending in `.webp` saves WebP (quality 82, via `cwebp`), about 80% smaller than PNG. Keeps the Obsidian vault light for Sync. A missing `cwebp` fails with the install command instead of writing a PNG under a `.webp` name.
+
 ## [0.7.0]: 2026-06-30
 
 ### Added

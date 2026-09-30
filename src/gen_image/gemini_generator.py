@@ -9,6 +9,7 @@ from google.genai import types
 from rich.console import Console
 from rich.progress import Progress, SpinnerColumn, TextColumn
 
+from .image_io import save_image
 from .styles import StylePreset, get_style_prompt_prefix
 
 console = Console()
@@ -101,8 +102,7 @@ class GeminiGenerator:
 
             # Save image
             if output_path:
-                output_path.parent.mkdir(parents=True, exist_ok=True)
-                output_path.write_bytes(image_part.inline_data.data)
+                save_image(image_part.inline_data.data, output_path)
 
             return {
                 "cost": cost,

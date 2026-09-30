@@ -111,6 +111,7 @@ keys: `GEMINI_API_KEY`, `GOOGLE_API_KEY`, `OPENAI_API_KEY`.
 
 ```bash
 gen-image "A cartoon librarian locking a book in a safe" --output ownership.png
+gen-image "A cartoon librarian locking a book in a safe" --output ownership.webp   # WebP, ~80% smaller (needs `brew install webp`)
 ```
 
 ### Style presets
