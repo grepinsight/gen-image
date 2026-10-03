@@ -3,6 +3,11 @@
 All notable changes to gen-image are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com); this project uses semantic versioning.
 
+## [0.9.0]: 2026-10-03
+
+### Added
+- `--no-copy` skips the wikilink clipboard copy, so a server or script calling gen-image never overwrites the clipboard (`auto_copy_wikilink` stays on for interactive use).
+
 ## [0.8.0]: 2026-10-01
 
 ### Added

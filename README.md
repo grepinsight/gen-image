@@ -211,6 +211,7 @@ Wikilink:
 
 - If the output file already exists, gen-image auto-increments (`file-1.png`, `file-2.png`, …).
 - The `![[wikilink]]` is convenience for Obsidian/Markdown users and can be disabled in config.
+- `--no-copy` skips the clipboard copy for one run; use it when a script or server calls gen-image.
 
 ## Companion: Claude Code / agent skill
 

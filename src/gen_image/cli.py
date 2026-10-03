@@ -118,6 +118,10 @@ def generate(
         bool,
         typer.Option("--dry-run", help="Show what would be generated without calling API"),
     ] = False,
+    no_copy: Annotated[
+        bool,
+        typer.Option("--no-copy", help="Never copy the wikilink (for scripts and servers)"),
+    ] = False,
     # Discovery commands
     list_styles_flag: Annotated[
         bool,
@@ -422,7 +426,7 @@ def generate(
         console.print("Wikilink:", style="bold")
         console.print(wikilink, style="cyan")
 
-        if config.output.auto_copy_wikilink:
+        if config.output.auto_copy_wikilink and not no_copy:
             if copy_to_clipboard(wikilink):
                 console.print("[dim]✓ Copied to clipboard[/dim]")
             else:
