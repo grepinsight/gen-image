@@ -45,6 +45,13 @@ AVAILABLE_MODELS = {
 }
 
 
+def _provider_of(model_id: str) -> str | None:
+    """The provider that serves a model id, from AVAILABLE_MODELS."""
+    return next(
+        (p for p, models in AVAILABLE_MODELS.items() if any(m == model_id for m, _ in models)), None
+    )
+
+
 def _display_models(config):
     """Display all available image models."""
     current_provider = config.api.provider
@@ -122,6 +129,10 @@ def generate(
         bool,
         typer.Option("--no-copy", help="Never copy the wikilink (for scripts and servers)"),
     ] = False,
+    model: Annotated[
+        Optional[str],
+        typer.Option("--model", "-m", help="Image model for this run only (see --list-models)"),
+    ] = None,
     # Discovery commands
     list_styles_flag: Annotated[
         bool,
@@ -218,6 +229,16 @@ def generate(
     if list_models:
         _display_models(config)
         return
+
+    # Resolve --model before any spend is recorded, so a typo costs nothing.
+    provider, model_id = config.api.provider, config.api.model
+    if model:
+        provider = _provider_of(model)
+        if provider is None:
+            valid = ", ".join(m for models in AVAILABLE_MODELS.values() for m, _ in models)
+            console.print(f"[red]❌ Unknown model: {model}[/red]\nValid models: {valid}")
+            raise typer.Exit(2)
+        model_id = model
 
     # Handle interactive mode
     if interactive:
@@ -368,12 +389,12 @@ def generate(
 
     try:
         # Initialize generator based on config provider
-        if config.api.provider == "gemini":
-            generator = GeminiGenerator(model=config.api.model)
-        elif config.api.provider == "openai":
-            generator = ImageGenerator(model=config.api.model)
+        if provider == "gemini":
+            generator = GeminiGenerator(model=model_id)
+        elif provider == "openai":
+            generator = ImageGenerator(model=model_id)
         else:
-            console.print(f"[red]❌ Unknown provider: {config.api.provider}[/red]")
+            console.print(f"[red]❌ Unknown provider: {provider}[/red]")
             console.print("Valid providers: gemini, openai")
             raise typer.Exit(1)
 
@@ -406,6 +427,8 @@ def generate(
             prompt=result["prompt"],
             output_path=result["output_path"],
             cost=result["cost"],
+            provider=provider,
+            model=model_id,
             quality=result["quality"],
             size=result["size"],
             template=template,
