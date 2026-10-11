@@ -3,6 +3,14 @@
 All notable changes to gen-image are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com); this project uses semantic versioning.
 
+## [0.10.0]: 2026-10-11
+
+### Added
+- `--model <id>` (`-m`) picks the image model for one run without editing the config; an unknown id exits 2 and lists the valid ones.
+
+### Fixed
+- The cost log records the provider and model that drew each image; it used to log every image as `openai / gpt-image-2`.
+
 ## [0.9.0]: 2026-10-03
 
 ### Added
