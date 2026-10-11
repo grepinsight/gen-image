@@ -3,6 +3,11 @@
 All notable changes to gen-image are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com); this project uses semantic versioning.
 
+## [0.11.0]: 2026-10-11
+
+### Added
+- `gemini-3.1-flash-lite-image` as a model: about 5 s a picture against 10 s for flash, at half the cost.
+
 ## [0.10.0]: 2026-10-11
 
 ### Added

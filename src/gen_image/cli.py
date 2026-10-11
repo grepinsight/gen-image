@@ -33,6 +33,7 @@ console = Console()
 AVAILABLE_MODELS = {
     "gemini": [
         ("gemini-3.1-flash-image-preview", "Latest, fast, up to 4K"),
+        ("gemini-3.1-flash-lite-image", "Fastest, about half the time and cost of flash"),
         ("gemini-3-pro-image-preview", "Studio quality, reasoning, best text rendering"),
         ("gemini-2.5-flash-image", "Legacy"),
     ],

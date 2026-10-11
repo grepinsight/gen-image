@@ -178,7 +178,7 @@ gen-image --stats                # cost statistics
 
 ### Gemini (default)
 
-- **Models**: `gemini-3.1-flash-image-preview` (default), `gemini-3-pro-image-preview`,
+- **Models**: `gemini-3.1-flash-image-preview` (default), `gemini-3.1-flash-lite-image` (fastest), `gemini-3-pro-image-preview`,
   `gemini-2.5-flash-image`
 - **Cost**: ~$0.039 per image
 - **Key**: `GEMINI_API_KEY` or `GOOGLE_API_KEY`

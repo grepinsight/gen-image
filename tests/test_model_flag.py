@@ -68,3 +68,10 @@ def test_the_cost_log_records_the_model_that_drew(monkeypatch, tmp_path):
     run(monkeypatch, tmp_path, "--model", "gemini-3.1-flash-image-preview")
     assert LOGGED[-1]["provider"] == "gemini"
     assert LOGGED[-1]["model"] == "gemini-3.1-flash-image-preview"
+
+
+def test_flash_lite_draws_through_gemini(monkeypatch, tmp_path):
+    result = run(monkeypatch, tmp_path, "--model", "gemini-3.1-flash-lite-image")
+    assert result.exit_code == 0, result.output
+    assert USED == ["gemini-3.1-flash-lite-image"]
+    assert LOGGED[-1]["provider"] == "gemini"
