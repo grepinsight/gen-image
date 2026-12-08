@@ -16,8 +16,9 @@ class TemplateManager:
 
     def __init__(self, custom_templates_dir: Optional[Path] = None):
         """Initialize template manager."""
-        # Built-in templates (shipped with package)
-        self.builtin_dir = Path(__file__).parent.parent.parent / "templates"
+        # Built-in templates live inside the package so a wheel carries them;
+        # a folder beside src/ exists only in a source checkout.
+        self.builtin_dir = Path(__file__).parent / "builtin_templates"
 
         # Custom templates (user's config)
         if custom_templates_dir:

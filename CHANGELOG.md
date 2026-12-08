@@ -3,6 +3,11 @@
 All notable changes to gen-image are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com); this project uses semantic versioning.
 
+## [0.11.1]: 2026-12-09
+
+### Fixed
+- Built-in templates (`code-execution-map`, `spectrum-triad`, `metaphor-mapping`, `thought-experiment`, `mnemonic-vocab`, `educational-metaphor`, `visual-comparison`) now ship with an installed copy. They sat in a folder beside the source, so `gen-image --list-templates` printed "No templates found" for anyone who installed the tool instead of running it from a checkout.
+
 ## [0.11.0]: 2026-10-11
 
 ### Added

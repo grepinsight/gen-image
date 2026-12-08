@@ -13,7 +13,7 @@ This breaks flow and creates friction that discourages adding visual aids to not
 
 ## Vision
 
-A **zero-friction CLI** that generates educational images optimized for learning, saves them to the vault, and returns ready-to-paste wikilinks—all in one command.
+A **zero-friction CLI** that generates educational images optimized for learning, saves them into an Obsidian vault, and returns ready-to-paste wikilinks—all in one command.
 
 **Core principle**: Keep user in their editor. The tool should feel like an extension of the note-writing process, not a separate task.
 
@@ -768,14 +768,11 @@ Want to generate another? [y/N]: n
 │       ├── cli.py              # Typer CLI interface
 │       ├── generator.py        # DALL-E API integration
 │       ├── templates.py        # Template system
+│       ├── builtin_templates/  # Built-in prompt templates, shipped in the wheel
 │       ├── styles.py           # Style preset definitions
 │       ├── cost_tracker.py     # Cost logging and analysis
 │       ├── vault.py            # Obsidian integration
 │       └── config.py           # Configuration management
-├── templates/                  # Built-in prompt templates
-│   ├── educational-metaphor.txt
-│   ├── mnemonic-vocab.txt
-│   └── visual-comparison.txt
 └── tests/
     ├── test_cli.py
     ├── test_generator.py
