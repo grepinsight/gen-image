@@ -215,6 +215,39 @@ Wikilink:
 - `--no-copy` skips the clipboard copy for one run; use it when a script or server calls gen-image.
 - `--model <id>` (`-m`) draws this one image with another model, e.g. `--model gemini-3.1-flash-image-preview` for speed; `--list-models` shows the ids.
 
+### Output for scripts
+
+When stdout is a terminal you get the view above. When a program reads stdout, it gets the data alone and the progress text moves to stderr:
+
+| You run | stdout carries |
+|---|---|
+| `gen-image "..." -o a.png` at a terminal | the formatted summary |
+| `gen-image "..." -o a.png \| xargs open` | the saved path, one line |
+| `gen-image "..." -o a.png --json` | one JSON object |
+| `gen-image --list-models \| cut -f2` | tab-separated rows: provider, id, `active` or empty, description |
+| `gen-image --list-models --json` | a JSON array of `{provider, id, description, active}` |
+
+```json
+{
+  "output_path": "/abs/path/a.png",
+  "format": "jpeg",
+  "bytes": 412883,
+  "provider": "gemini",
+  "model": "gemini-3-pro-image-preview",
+  "size": "1024x1024",
+  "quality": "standard",
+  "estimated_cost_usd": 0.04,
+  "link": "![[a.png]]",
+  "dry_run": false
+}
+```
+
+- `format` and `bytes` are read from the file on disk. Gemini returns JPEG bytes even for a `.png` name, and `output_path` is the real name after any auto-increment.
+- `estimated_cost_usd` is a flat per-provider estimate, not a billed amount: every Gemini model reports the same figure.
+- A failure exits non-zero with the message on stderr and nothing on stdout.
+- `--plain` forces the data-only output at a terminal; `--no-plain` keeps the formatted view through a pipe. `NO_COLOR` also selects plain.
+- `--json` covers generation and `--list-models`. With any other info flag it exits 2.
+
 ## Companion: Claude Code / agent skill
 
 There's a companion **agent skill** that drives this CLI from inside Claude Code (and other

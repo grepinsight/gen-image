@@ -3,6 +3,15 @@
 All notable changes to gen-image are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com); this project uses semantic versioning.
 
+## [0.13.0]: 2026-12-09
+
+### Added
+- `--json` prints one JSON object for a generation (`output_path`, `format`, `bytes`, `provider`, `model`, `size`, `quality`, `estimated_cost_usd`, `link`, `dry_run`) and a JSON array for `--list-models`. `format` and `bytes` are read from the saved file.
+- `--plain/--no-plain`: data only on stdout, no styling. `--plain` forces it at a terminal, `--no-plain` keeps the formatted view through a pipe.
+
+### Changed
+- When stdout is piped or `NO_COLOR` is set, a generation prints only the saved path on stdout and `--list-models` prints tab-separated rows. Progress and the summary move to stderr. Output at a terminal is unchanged.
+
 ## [0.12.0]: 2026-12-09
 
 ### Added

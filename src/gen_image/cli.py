@@ -1,5 +1,6 @@
 """CLI interface for gen-image."""
 
+import json
 from pathlib import Path
 from typing import Dict, List, Optional
 
@@ -12,8 +13,9 @@ from .config import ConfigManager, load_config_env
 from .cost_tracker import CostTracker
 from .gemini_generator import GeminiGenerator
 from .generator import ImageGenerator
+from .image_io import detect_format
 from .interactive import run_interactive_session
-from .output import console
+from .output import configure, console, use_plain
 from .styles import StylePreset, list_styles
 from .templates import TemplateManager
 from .utils import copy_to_clipboard, get_unique_filename
@@ -58,6 +60,43 @@ def _provider_of(model_id: str) -> str | None:
     return next(
         (p for p, models in AVAILABLE_MODELS.items() if any(m == model_id for m, _ in models)), None
     )
+
+
+def _model_rows(config) -> List[dict]:
+    """Every known model as a row, with the configured one marked active."""
+    return [
+        {
+            "provider": provider,
+            "id": model_id,
+            "description": description,
+            "active": provider == config.api.provider and model_id == config.api.model,
+        }
+        for provider, models in AVAILABLE_MODELS.items()
+        for model_id, description in models
+    ]
+
+
+def _result_payload(
+    *, output: Optional[Path], provider: str, model_id: str, result: dict, dry_run: bool
+) -> dict:
+    """What a caller needs to know about one generation, read from the file itself.
+
+    `format` and `bytes` come from disk, so a caller no longer runs `file` and
+    `stat` to catch a JPEG under a .png name or an empty file.
+    """
+    written = output is not None and not dry_run
+    return {
+        "output_path": str(output.resolve()) if output else None,
+        "format": detect_format(output) if written else None,
+        "bytes": output.stat().st_size if written else None,
+        "provider": provider,
+        "model": model_id,
+        "size": result["size"],
+        "quality": result["quality"],
+        "estimated_cost_usd": result["cost"],
+        "link": f"![[{output.name}]]" if output else None,
+        "dry_run": dry_run,
+    }
 
 
 def _display_models(config):
@@ -192,6 +231,20 @@ def generate(
         bool,
         typer.Option("--list-models", help="List all available image models"),
     ] = False,
+    json_output: Annotated[
+        bool,
+        typer.Option(
+            "--json",
+            help="Print the result as JSON on stdout (generation and --list-models)",
+        ),
+    ] = False,
+    plain: Annotated[
+        Optional[bool],
+        typer.Option(
+            "--plain/--no-plain",
+            help="Data only on stdout, no styling. Default: plain when piped or NO_COLOR is set",
+        ),
+    ] = None,
     version: Annotated[
         bool,
         typer.Option(
@@ -229,6 +282,27 @@ def generate(
         gen-image --history
         gen-image --stats
     """
+    plain = use_plain(plain)
+    # With --json, stdout belongs to the JSON from the first line on.
+    configure(to_stderr=json_output, plain=plain)
+
+    has_no_json_shape = any(
+        [
+            show_config,
+            edit_config,
+            list_styles_flag,
+            list_templates,
+            show_template,
+            edit_template,
+            history,
+            stats,
+            interactive,
+        ]
+    )
+    if json_output and has_no_json_shape:
+        console.print("[red]❌ --json covers image generation and --list-models only[/red]")
+        raise typer.Exit(2)
+
     tm = TemplateManager()
     tracker = CostTracker()
     config_mgr = ConfigManager()
@@ -244,7 +318,14 @@ def generate(
         return
 
     if list_models:
-        _display_models(config)
+        if json_output:
+            print(json.dumps(_model_rows(config), indent=2))
+        elif plain:
+            for row in _model_rows(config):
+                active = "active" if row["active"] else ""
+                print("\t".join([row["provider"], row["id"], active, row["description"]]))
+        else:
+            _display_models(config)
         return
 
     # Resolve --model before any spend is recorded, so a typo costs nothing.
@@ -320,7 +401,11 @@ def generate(
         tracker.display_stats()
         return
 
-    # From here on, we're generating an image
+    # From here on, we're generating an image. A program reading stdout gets the
+    # path alone, so progress and the summary move to stderr. A dry run is the
+    # exception: its preview is the content.
+    if plain and not dry_run:
+        configure(to_stderr=True, plain=True)
 
     # Determine the prompt (either from arg or template)
     final_prompt = prompt
@@ -437,6 +522,11 @@ def generate(
                 console.print()
             console.print(f"Would save to: {output}")
             console.print("\nRemove --dry-run to generate this image.")
+            if json_output:
+                payload = _result_payload(
+                    output=output, provider=provider, model_id=model_id, result=result, dry_run=True
+                )
+                print(json.dumps(payload, indent=2))
             return
 
         # Log to history
@@ -472,6 +562,14 @@ def generate(
             else:
                 console.print("[dim]⚠ Could not copy to clipboard[/dim]")
         console.print()
+
+        payload = _result_payload(
+            output=output, provider=provider, model_id=model_id, result=result, dry_run=False
+        )
+        if json_output:
+            print(json.dumps(payload, indent=2))
+        elif plain:
+            print(payload["output_path"])
 
     except ValueError as e:
         console.print(f"[red]❌ Configuration error: {e}[/red]")

@@ -67,7 +67,7 @@ def test_json_result_is_the_only_thing_on_stdout(run, tmp_path):
         "model": "gemini-3-pro-image-preview",
         "size": "1024x1024",
         "quality": "standard",
-        "cost_usd": 0.04,
+        "estimated_cost_usd": 0.04,
         "link": "![[square.png]]",
         "dry_run": False,
     }

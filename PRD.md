@@ -227,6 +227,8 @@ Wikilink (copy to clipboard):
 
 **Tradeoff**: Auto-magic vs explicit control. Resolution: Smart defaults with clear override options.
 
+**Tradeoff**: One output for people vs one for programs. Resolution: stdout holds the formatted view at a terminal, and the data alone (the saved path, or JSON with `--json`) when a program reads it; progress text then goes to stderr. Cost: a script that scraped the piped summary text must switch to `--json` or `--no-plain`.
+
 ### 5. Image Generation Backend
 
 **Provider**: OpenAI DALL-E 3

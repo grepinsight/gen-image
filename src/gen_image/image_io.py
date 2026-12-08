@@ -13,6 +13,25 @@ from pathlib import Path
 
 WEBP_QUALITY = 82
 
+# Leading bytes that identify what was really written, whatever the file is called.
+_SIGNATURES = (
+    (b"\x89PNG\r\n\x1a\n", "png"),
+    (b"\xff\xd8\xff", "jpeg"),
+)
+
+
+def detect_format(path: Path) -> str:
+    """The image format of the bytes on disk: "png", "jpeg", "webp" or "unknown".
+
+    Gemini returns JPEG bytes that are saved under a `.png` name, so the
+    extension is not evidence.
+    """
+    with path.open("rb") as handle:
+        head = handle.read(12)
+    if head[:4] == b"RIFF" and head[8:12] == b"WEBP":
+        return "webp"
+    return next((name for magic, name in _SIGNATURES if head.startswith(magic)), "unknown")
+
 
 def save_image(data: bytes, output_path: Path) -> Path:
     """Save provider image bytes to `output_path`, converting to WebP for a .webp path."""

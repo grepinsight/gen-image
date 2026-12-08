@@ -31,6 +31,7 @@ gen-image --show-config      # view current config
 gen-image --edit-config      # edit config in $EDITOR (provider, budget, defaults)
 gen-image --list-models      # list available models per provider
 gen-image --version          # print the installed version
+gen-image --list-models --json   # the same list as JSON
 ```
 
 ## History & cost
