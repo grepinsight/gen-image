@@ -30,6 +30,7 @@ gen-image --interactive      # guided prompts: type, concept, output path, confi
 gen-image --show-config      # view current config
 gen-image --edit-config      # edit config in $EDITOR (provider, budget, defaults)
 gen-image --list-models      # list available models per provider
+gen-image --version          # print the installed version
 ```
 
 ## History & cost

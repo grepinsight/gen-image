@@ -8,6 +8,7 @@ from rich.console import Console
 from rich.prompt import Confirm
 from typing_extensions import Annotated
 
+from . import __version__
 from .config import ConfigManager, load_config_env
 from .cost_tracker import CostTracker
 from .gemini_generator import GeminiGenerator
@@ -28,6 +29,13 @@ app = typer.Typer(
     add_completion=False,
 )
 console = Console()
+
+
+def _print_version(requested: bool) -> None:
+    """Eager callback: answer --version before config, keys or a prompt are needed."""
+    if requested:
+        typer.echo(f"gen-image {__version__}")
+        raise typer.Exit()
 
 
 AVAILABLE_MODELS = {
@@ -184,6 +192,15 @@ def generate(
     list_models: Annotated[
         bool,
         typer.Option("--list-models", help="List all available image models"),
+    ] = False,
+    version: Annotated[
+        bool,
+        typer.Option(
+            "--version",
+            callback=_print_version,
+            is_eager=True,
+            help="Print the gen-image version and exit",
+        ),
     ] = False,
 ):
     """

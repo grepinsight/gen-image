@@ -1,3 +1,6 @@
 """Educational image generator (OpenAI + Google Gemini)."""
 
-__version__ = "0.1.0"
+from importlib.metadata import version
+
+# Read from the installed metadata so it cannot drift from pyproject.toml.
+__version__ = version("gen-image")

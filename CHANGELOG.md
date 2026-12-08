@@ -3,6 +3,14 @@
 All notable changes to gen-image are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com); this project uses semantic versioning.
 
+## [0.12.0]: 2026-12-09
+
+### Added
+- `gen-image --version` prints the installed version (`gen-image 0.12.0`) and exits, without reading the config or needing an API key.
+
+### Fixed
+- `gen_image.__version__` reported `0.1.0`; it now reads the installed version.
+
 ## [0.11.1]: 2026-12-09
 
 ### Fixed

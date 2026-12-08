@@ -169,6 +169,7 @@ gen-image --interactive          # guided prompts
 gen-image --show-config          # view config
 gen-image --edit-config          # edit config in $EDITOR
 gen-image --list-models          # list available models per provider
+gen-image --version              # print the installed version
 gen-image --history              # generation history
 gen-image --history-search rust  # search history
 gen-image --stats                # cost statistics
