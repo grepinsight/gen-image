@@ -1,5 +1,10 @@
 """Tests for the built-in prompt templates."""
 
+import shutil
+import subprocess
+import zipfile
+from pathlib import Path
+
 import pytest
 
 from gen_image.templates import TemplateManager
@@ -98,3 +103,27 @@ def test_expand_missing_variable_raises(manager):
     """A missing required variable is reported, not silently left in place."""
     with pytest.raises(ValueError, match="Missing required variables"):
         manager.expand_template("spectrum-triad", {"title": "only one"})
+
+
+def test_builtin_templates_live_inside_the_package(manager):
+    """An installed copy has only the package folder, so the templates must sit in it."""
+    import gen_image
+
+    package_dir = Path(gen_image.__file__).resolve().parent
+    assert package_dir in manager.builtin_dir.resolve().parents
+
+
+@pytest.mark.skipif(shutil.which("uv") is None, reason="needs uv to build the wheel")
+def test_wheel_ships_every_builtin_template(tmp_path):
+    """The built wheel carries each template; a checkout-only path passed every other test."""
+    repo_root = Path(__file__).resolve().parent.parent
+    subprocess.run(
+        ["uv", "build", "--wheel", "--out-dir", str(tmp_path), str(repo_root)],
+        check=True,
+        capture_output=True,
+    )
+    (wheel,) = tmp_path.glob("gen_image-*.whl")
+    shipped = {
+        Path(name).stem for name in zipfile.ZipFile(wheel).namelist() if name.endswith(".txt")
+    }
+    assert set(BUILTIN_TEMPLATE_VARIABLES) <= shipped
