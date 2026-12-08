@@ -6,10 +6,9 @@ from datetime import datetime
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from rich.console import Console
 from rich.table import Table
 
-console = Console()
+from .output import console
 
 
 class CostTracker:

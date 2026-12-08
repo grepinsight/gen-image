@@ -4,7 +4,6 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 import typer
-from rich.console import Console
 from rich.prompt import Confirm
 from typing_extensions import Annotated
 
@@ -14,6 +13,7 @@ from .cost_tracker import CostTracker
 from .gemini_generator import GeminiGenerator
 from .generator import ImageGenerator
 from .interactive import run_interactive_session
+from .output import console
 from .styles import StylePreset, list_styles
 from .templates import TemplateManager
 from .utils import copy_to_clipboard, get_unique_filename
@@ -28,7 +28,6 @@ app = typer.Typer(
     help="Educational image generator (OpenAI + Google Gemini)",
     add_completion=False,
 )
-console = Console()
 
 
 def _print_version(requested: bool) -> None:

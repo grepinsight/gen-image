@@ -6,13 +6,11 @@ from typing import Optional
 
 import httpx
 from openai import OpenAI
-from rich.console import Console
 from rich.progress import Progress, SpinnerColumn, TextColumn
 
 from .image_io import save_image
+from .output import console
 from .styles import StylePreset, get_style_prompt_prefix
-
-console = Console()
 
 
 class ImageGenerator:

@@ -3,12 +3,10 @@
 from pathlib import Path
 from typing import Dict, Optional
 
-from rich.console import Console
 from rich.prompt import Confirm, Prompt
 
+from .output import console
 from .styles import StylePreset
-
-console = Console()
 
 
 class InteractiveSession:

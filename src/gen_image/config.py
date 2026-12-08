@@ -7,9 +7,8 @@ from typing import Optional
 
 import toml
 from pydantic import BaseModel, Field
-from rich.console import Console
 
-console = Console()
+from .output import console
 
 
 def config_dir() -> Path:

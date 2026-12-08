@@ -6,9 +6,7 @@ import subprocess
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-from rich.console import Console
-
-console = Console()
+from .output import console
 
 
 class TemplateManager:
